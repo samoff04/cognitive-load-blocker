@@ -2,6 +2,8 @@
 
 Chrome extension (Manifest V3) that blocks ads and also hides manipulative page elements: fake urgency timers, popups with a close button you can barely tap, and videos that autoplay with sound.
 
+![demo](demo.png)
+
 ## How it works
 
 Ad blocking is a `declarativeNetRequest` ruleset in `rules/ad_rules.json`. Chrome applies the rules itself, so the extension never reads your requests.

@@ -14,9 +14,11 @@ Everything is stored in `chrome.storage.local`. Nothing is sent anywhere.
 
 ## Install
 
-1. Clone the repo
-2. Open `chrome://extensions` and turn on Developer mode
-3. Click Load unpacked and select the folder
+```bash
+git clone https://github.com/samoff04/cognitive-load-blocker.git
+```
+
+Then open `chrome://extensions`, turn on Developer mode, click Load unpacked and select the cloned folder.
 
 ## Try it
 
@@ -24,7 +26,7 @@ Everything is stored in `chrome.storage.local`. Nothing is sent anywhere.
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/demo.html`. Two seconds after load a fake flash-sale popup is added to the page and gets hidden. The cookie banner and the chat bubble stay.
+Open `http://localhost:8000/demo.html` (any static file server works). Two seconds after load a fake flash-sale popup is added to the page and gets hidden. The cookie banner and the chat bubble stay.
 
 ## Settings
 
@@ -38,7 +40,7 @@ Open `http://localhost:8000/demo.html`. Two seconds after load a fake flash-sale
 npm run build:rules
 ```
 
-Needs Node 18+. It downloads EasyList, keeps the simple `||domain^` rules, puts a short hand-picked list of big ad networks first, and writes up to 30,000 rules, which is Chrome's guaranteed limit. For a smaller list: `npm run build:rules -- --max=5000`
+Needs Node 18+. It downloads EasyList, keeps the simple `||domain^` rules, puts a short hand-picked list of big ad networks first, and writes up to 30,000 rules, which is Chrome's guaranteed limit. For a smaller list: `npm run build:rules -- --max=5000`.
 
 ## Limitations
 

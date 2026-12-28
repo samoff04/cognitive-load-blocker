@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cognitive Load Blocker demo</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #f9fafb; }
+    main { max-width: 640px; margin: 0 auto; padding: 48px 20px 160px; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    p { line-height: 1.55; }
+    .product { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin: 24px 0; }
+    .price { font-size: 22px; font-weight: 600; margin-top: 4px; }
+    #status { padding: 12px 14px; border-radius: 8px; font-size: 14px; background: #eef2ff; }
+    #status.ok { background: #dcfce7; }
+    #status.off { background: #fee2e2; }
+    .replay { padding: 8px 14px; cursor: pointer; }
+    .note { font-size: 13px; color: #6b7280; }
+    #cookie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000; background: #111827; color: #fff; padding: 14px 20px; font-size: 14px; }
+    #chat { position: fixed; right: 16px; bottom: 76px; z-index: 9000; background: #2563eb; color: #fff; padding: 10px 14px; border-radius: 20px; font-size: 14px; }
+    #sale { position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, 0.88); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 24px; gap: 8px; }
+    #sale .tiny { position: absolute; top: 8px; right: 8px; width: 6px; height: 6px; padding: 0; border: 0; opacity: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Demo page</h1>
+    <p>With the extension loaded, a fake flash-sale popup is added to this page two seconds after it opens. The extension should hide it and leave the cookie banner and the chat bubble alone.</p>
+    <div id="status">Waiting for the popup...</div>
+    <div class="product">
+      <div>Trail running shoes</div>
+      <div class="price">$89</div>
+    </div>
+    <button class="replay" id="replay">Show the popup again</button>
+    <p class="note">If the extension is off, press Esc to close the popup.</p>
+  </main>
+
+  <div id="cookie">We use cookies to improve your experience. <button>Accept</button></div>
+  <div id="chat">Need help? Chat with us</div>
+
+  <script>
+    const status = document.getElementById("status");
+    let popup = null;
+
+    function showPopup() {
+      if (popup) popup.remove();
+      popup = document.createElement("div");
+      popup.id = "sale";
+      popup.innerHTML =
+        '<button class="tiny">close</button>' +
+        "<div>FLASH SALE! Only 3 left</div>" +
+        "<div>Offer ends in 00:04:59, hurry!</div>";
+      document.body.appendChild(popup);
+      status.className = "";
+      status.textContent = "Popup added, checking...";
+      setTimeout(check, 1200);
+    }
+
+    function check() {
+      if (!popup || !popup.isConnected) return;
+      const hidden = getComputedStyle(popup).display === "none";
+      status.className = hidden ? "ok" : "off";
+      status.textContent = hidden
+        ? "Popup hidden by the extension."
+        : "Popup is still visible. The extension is off, or this site is on its allowlist.";
+    }
+
+    document.getElementById("replay").addEventListener("click", showPopup);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && popup) popup.remove();
+    });
+
+    setTimeout(showPopup, 2000);
+  </script>
+</body>
+</html>

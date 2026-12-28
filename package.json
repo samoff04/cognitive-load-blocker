@@ -1,16 +1,18 @@
 {
   "name": "cognitive-load-blocker",
   "version": "1.2.0",
-  "description": "Chrome extension that blocks ads/trackers and detects dark patterns.",
+  "description": "Chrome extension that blocks ads and hides dark patterns like fake urgency timers.",
+  "private": true,
+  "license": "MIT",
+  "author": "Samarth Varshney",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samoff04/cognitive-load-blocker.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "test": "jest",
     "build:rules": "node scripts/build-rules.js"
-  },
-  "devDependencies": {
-    "jest": "^29.0.0",
-    "jest-environment-jsdom": "^29.0.0"
-  },
-  "jest": {
-    "testEnvironment": "jsdom"
   }
 }
